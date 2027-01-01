@@ -174,8 +174,11 @@ export async function attachBrowserGuards(
     headers: Record<string, string>;
   }): { isSameOrigin: boolean; isAllowedExternal: boolean } => {
     const isSameOrigin = optionsArg.parsed.origin === baseOrigin;
+    // This exact request is fulfilled locally by the route below, never sent to unpkg.
+    const isWidgetFixture = optionsArg.method === "GET" &&
+      optionsArg.rawUrl === "https://unpkg.com/@elevenlabs/convai-widget-embed";
     const isAllowedExternal =
-      !isSameOrigin && allowedHosts.has(optionsArg.parsed.hostname.toLowerCase());
+      !isSameOrigin && (isWidgetFixture || allowedHosts.has(optionsArg.parsed.hostname.toLowerCase()));
     const isAllowedPost =
       optionsArg.method === "POST" &&
       isSameOrigin &&
@@ -316,6 +319,12 @@ export async function attachBrowserGuards(
 
   await page.route("**/*", async (route) => {
     const request = route.request();
+    // Keep tests offline: provide a minimal stand-in only for the public widget loader.
+    // All other third-party traffic remains subject to the network and PII guards.
+    if (request.method() === "GET" && request.url() === "https://unpkg.com/@elevenlabs/convai-widget-embed") {
+      await route.fulfill({ status: 200, contentType: "application/javascript", body: "customElements.define('elevenlabs-convai', class extends HTMLElement {});" });
+      return;
+    }
     const { isSameOrigin, isAllowedExternal } = inspectRequest(request);
 
     if (!isSameOrigin && !isAllowedExternal) {
