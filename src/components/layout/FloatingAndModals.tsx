@@ -2,6 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type React from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MorphingIcon } from "@/components/easyui";
@@ -18,6 +19,7 @@ import { MelindaLivingLauncher } from "./MelindaLivingLauncher";
 const bookablePackages = MCU_PACKAGES.filter((pkg) => !pkg.isInformational);
 
 export function FloatingAndModals() {
+  const isHome = usePathname() === "/";
   const {
     booking,
     closeBooking,
@@ -82,13 +84,13 @@ export function FloatingAndModals() {
   return (
     <>
       {/* Independent "Chat dengan Melinda" assistant: docked bottom-right with living 3D launcher */}
-      <MelindaChatWidget
+      {!isHome && <MelindaChatWidget
         open={isMelindaChatOpen}
         onClose={() => {
           setMelindaChatOpen(false);
           melindaLauncherRef.current?.focus({ preventScroll: true });
         }}
-      />
+      />}
 
       {/* Bottom-left floating button: WhatsApp Admission & IGD 24 Jam */}
       <div className="fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-[max(12px,env(safe-area-inset-left))] z-40 sm:bottom-[max(20px,env(safe-area-inset-bottom))] sm:left-[max(20px,env(safe-area-inset-left))]">
@@ -105,11 +107,11 @@ export function FloatingAndModals() {
       </div>
 
       {/* Bottom-right floating widget: Living 3D Melinda AI Concierge */}
-      <MelindaLivingLauncher
+      {!isHome && <MelindaLivingLauncher
         buttonRef={melindaLauncherRef}
         isOpen={isMelindaChatOpen}
         onOpen={() => setMelindaChatOpen(true)}
-      />
+      />}
 
       {/* MODAL 1: APPOINTMENT / PROGRAM BOOKING */}
       <PortalDialog open={booking.isOpen} titleId="booking-modal-title" onClose={closeBooking} wide>
