@@ -1,3 +1,4 @@
+import { ElevenLabsWidget } from "@/components/home/ElevenLabsWidget";
 import { MelindaHomepageExact } from "@/components/home/MelindaHomepageExact";
 import { getNewsOrLocal } from "@/lib/news";
 import { buildPageMetadata } from "@/lib/seo";
@@ -14,5 +15,5 @@ export const metadata = buildPageMetadata({
 export default async function HomePage() {
   const news = (await getNewsOrLocal()).slice(0, 4);
 
-  return <MelindaHomepageExact news={news} />;
+  return <><MelindaHomepageExact news={news} /><ElevenLabsWidget /></>;
 }

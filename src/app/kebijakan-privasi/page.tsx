@@ -41,6 +41,7 @@ const PRIVACY_SECTIONS = [
     title: "4. Tautan Eksternal, Analitik Agregat & Layanan Pihak Ketiga",
     paragraphs: [
       "Situs ini memuat tautan menuju layanan pihak ketiga yang relevan seperti WhatsApp, Google Maps, Portal Rujukan MelindaOS, dan akun media sosial resmi RSIA Melinda. Saat Anda berpindah ke layanan tersebut, kebijakan privasi masing-masing penyedia layanan berlaku.",
+      "Widget asisten di halaman utama menggunakan layanan ElevenLabs. Percakapan yang Anda mulai, termasuk suara atau teks, diproses oleh ElevenLabs sesuai pengaturan layanan tersebut. Jangan menyampaikan NIK, nomor rekam medis, nomor telepon, atau data kesehatan pribadi melalui widget. Untuk keadaan darurat, hubungi IGD 24 jam.",
       "Untuk menjaga kecepatan akses dan meningkatkan mutu informasi layanan, situs ini dapat menggunakan pengukuran analitik agregat non-iklan (Google Analytics 4 dengan personalisasi iklan dinonaktifkan serta Vercel Web Analytics dan Speed Insights tanpa cookie iklan) guna mencatat performa halaman dan jumlah klik tombol layanan umum (IGD 24 Jam, WhatsApp Admission, Pendaftaran Online, Rujukan Cepat, dan Chat Melinda). Pengukuran tersebut tidak pernah mengirimkan nama, NIK, nomor telepon, isi formulir, maupun data klinis pasien.",
       "Kami tidak memasang pelacak iklan lintas situs dan tidak menjual atau memperdagangkan data pengunjung kepada pihak mana pun.",
     ],
