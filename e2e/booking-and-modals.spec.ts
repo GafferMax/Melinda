@@ -65,6 +65,16 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     assertCleanGuards(guards);
   });
 
+  test("homepage mounts the ElevenLabs agent instead of the legacy launcher", async ({ page, baseURL }) => {
+    const guards = await attachBrowserGuards(page, { baseURL: requireBaseURL(baseURL) });
+    await page.addInitScript(skipOpening);
+    await page.goto("/", { waitUntil: "load" });
+    await expect(page.locator("elevenlabs-convai")).toHaveAttribute("agent-id", "agent_7201mb7zd4yge5a9dc6ycn3k86q8");
+    await expect.poll(() => page.evaluate(() => Boolean(customElements.get("elevenlabs-convai")))).toBe(true);
+    await expect(page.locator("[data-melinda-chat-launcher]")).toHaveCount(0);
+    assertCleanGuards(guards);
+  });
+
   test("Chat Admission (bottom-left) and Living 3D Melinda (bottom-right) stay separated, clear the footer, and trap focus cleanly", async ({
     page,
     baseURL,
@@ -73,7 +83,7 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     const guards = await attachBrowserGuards(page, { baseURL: resolvedBaseURL });
     await page.addInitScript(skipOpening);
 
-    const response = await page.goto("/", { waitUntil: "load" });
+    const response = await page.goto("/tentang-kami", { waitUntil: "load" });
     expect(response?.status()).toBe(200);
 
     const viewport = page.viewportSize()!;
@@ -149,7 +159,7 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     const guards = await attachBrowserGuards(page, { baseURL: resolvedBaseURL });
     await page.addInitScript(skipOpening);
 
-    const response = await page.goto("/", { waitUntil: "load" });
+    const response = await page.goto("/tentang-kami", { waitUntil: "load" });
     expect(response?.status()).toBe(200);
 
     const melindaLauncher = page.locator("[data-melinda-chat-launcher]");
@@ -219,7 +229,7 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     });
     await page.addInitScript(skipOpening);
 
-    const response = await page.goto("/", { waitUntil: "load" });
+    const response = await page.goto("/tentang-kami", { waitUntil: "load" });
     expect(response?.status()).toBe(200);
 
     await page.locator("[data-melinda-chat-launcher]").click();
