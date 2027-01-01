@@ -1042,17 +1042,17 @@ export function MelindaHomepageExact({
             </li>
             <li data-accred-item className="flex h-24 min-w-0 items-center justify-center sm:h-28">
               <a
-                href="https://www.medify.id/"
+                href="https://elevenlabs.io/"
                 target="_blank"
                 rel="noreferrer noopener"
-                title="Situs resmi Medify (tab baru)"
+                title="Situs resmi ElevenLabs (tab baru)"
                 className="flex items-center justify-center transition-opacity duration-(--motion-fast) ease-(--motion-ease) hover:opacity-80"
               >
                 <img
-                  src="/media/brand/medify.png"
-                  alt="Medify"
-                  width={1417}
-                  height={305}
+                  src="/media/brand/elevenlabs-logo.svg"
+                  alt="ElevenLabs"
+                  width={694}
+                  height={90}
                   loading="lazy"
                   decoding="async"
                   className="h-auto w-36 max-w-full lg:w-44"
