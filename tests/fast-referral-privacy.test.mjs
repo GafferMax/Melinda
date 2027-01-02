@@ -104,7 +104,7 @@ test("Rujukan Cepat page, Kebijakan Privasi page, and FloatingAndModals align wi
   assert.ok(privacyPage.includes("/rujukan-cepat"), "Kebijakan Privasi must describe /rujukan-cepat backup flow");
   assert.ok(privacyPage.includes("data minimum"), "Kebijakan Privasi must mention data minimum on /rujukan-cepat");
   assert.ok(privacyPage.includes("otorisasi perujuk"), "Kebijakan Privasi must mention referrer authorization");
-  assert.ok(privacyPage.includes("Chat dengan Melinda"), "Kebijakan Privasi must mention Chat dengan Melinda widget");
+  assert.ok(privacyPage.includes("LUNA (Language Understanding & Navigation Assistant)"), "Kebijakan Privasi must mention LUNA widget");
   assert.ok(privacyPage.includes("checkbox persetujuan eksplisit"), "Kebijakan Privasi must mention explicit consent checkbox");
   assert.ok(privacyPage.includes("pendaftaran poliklinik"), "Kebijakan Privasi must mention outpatient registration form");
 
@@ -147,7 +147,7 @@ test("Markdown route renderer provides dedicated /rujukan-cepat output and updat
   assert.equal(privacyMd.status, 200);
   assert.ok(privacyMd.body.includes("/rujukan-cepat"));
   assert.ok(privacyMd.body.includes("otorisasi perujuk"));
-  assert.ok(privacyMd.body.includes("Chat dengan Melinda"));
+  assert.ok(privacyMd.body.includes("LUNA (Language Understanding & Navigation Assistant)"));
   assert.ok(privacyMd.body.includes("pendaftaran poliklinik"));
 });
 

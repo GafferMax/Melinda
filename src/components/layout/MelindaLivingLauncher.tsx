@@ -129,7 +129,7 @@ export function MelindaLivingLauncher({
         aria-haspopup="dialog"
         aria-controls="melinda-chat"
         aria-expanded={isOpen}
-        aria-label="Chat dengan Melinda — Asisten Virtual RSIA Melinda"
+        aria-label="Tanya Luna — LUNA (Language Understanding & Navigation Assistant) RSIA Melinda"
         onClick={onOpen}
         onPointerEnter={(event) => {
           if (event.pointerType === "mouse") {
@@ -143,7 +143,7 @@ export function MelindaLivingLauncher({
         className={styles.launcherButton}
       >
         <span className={styles.hoverCue} aria-hidden="true">
-          Tanya Melinda
+          Tanya Luna
         </span>
         <span ref={stageRef} className={styles.stage} aria-hidden="true">
           <Melinda3dPortrait
