@@ -423,7 +423,7 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
           )}
           <div className={styles.headerCopy}>
             <h2 id="melinda-chat-title" className={styles.title}>
-              Melinda AI
+              LUNA
             </h2>
             {hasMessages ? <p className={styles.subtitle}>RSIA Melinda DHAI Kediri</p> : null}
           </div>
@@ -475,9 +475,11 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
             ) : null}
           </div>
           <h3 id="melinda-chat-welcome-title" className={styles.welcomeTitle}>
-            Halo, saya Melinda
+            Halo, saya Luna
           </h3>
-          <p className={styles.welcomeSubtitle}>Ada yang bisa saya bantu hari ini?</p>
+          <p className={styles.welcomeSubtitle}>
+            Language Understanding &amp; Navigation Assistant · Ada yang bisa Luna bantu hari ini?
+          </p>
         </section>
 
         <div className={styles.log} role="log" aria-label="Percakapan" hidden={!hasMessages}>
@@ -524,7 +526,7 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
           })}
           {isSending ? (
             <p role="status" aria-live="polite" className={styles.typingIndicator}>
-              Melinda sedang menyiapkan jawaban…
+              Luna sedang menyiapkan jawaban…
             </p>
           ) : null}
           <div ref={logEndRef} />
